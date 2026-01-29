@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Table,
   TableBody,
@@ -65,11 +64,8 @@ export function VendorOrders() {
   const vendorInvoices = mockInvoices.filter((inv) => inv.vendorId === vendorId);
 
   const newOrders = vendorPOs.filter((po) => po.status === 'issued');
-  const activeOrders = vendorPOs.filter((po) => 
-    po.status === 'acknowledged' || po.status === 'partially_invoiced'
-  );
 
-  const handleAcknowledge = (poId: string) => {
+  const handleAcknowledge = (_poId: string) => {
     toast.success('Purchase Order acknowledged successfully!');
   };
 

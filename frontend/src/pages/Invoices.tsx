@@ -29,7 +29,7 @@ import {
   Download,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { mockInvoices, mockPurchaseOrders, formatCurrency, formatDate } from '@/lib/mock-data';
+import { mockInvoices, formatCurrency, formatDate } from '@/lib/mock-data';
 import type { InvoiceStatus } from '@/lib/types';
 import { toast } from 'sonner';
 
@@ -46,7 +46,7 @@ export function Invoices() {
   const [selectedInvoice, setSelectedInvoice] = useState<typeof mockInvoices[0] | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const handleVerifyService = (invoiceId: string) => {
+  const handleVerifyService = (_invoiceId: string) => {
     toast.success('Service verified successfully! Invoice forwarded to Finance for approval.');
   };
 
@@ -62,7 +62,6 @@ export function Invoices() {
   const pendingPayment = filteredInvoices.filter((inv) => inv.status === 'service_verified');
   const paidInvoices = filteredInvoices.filter((inv) => inv.status === 'paid');
 
-  const totalPending = pendingVerification.reduce((sum, inv) => sum + inv.invoiceAmount, 0);
   const totalPaid = paidInvoices.reduce((sum, inv) => sum + inv.invoiceAmount, 0);
 
   return (

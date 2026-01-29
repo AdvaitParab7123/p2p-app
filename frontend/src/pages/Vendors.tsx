@@ -63,7 +63,7 @@ export function Vendors() {
     setIsDialogOpen(false);
   };
 
-  const handleStatusChange = (vendorId: string, newStatus: VendorStatus) => {
+  const handleStatusChange = (_vendorId: string, newStatus: VendorStatus) => {
     toast.success(`Vendor status updated to ${statusConfig[newStatus].label}`);
   };
 

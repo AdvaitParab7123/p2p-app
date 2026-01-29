@@ -159,7 +159,7 @@ export function Requisitions() {
                     </p>
                   </div>
 
-                  {['A', 'B', 'C'].map((letter, index) => (
+                  {['A', 'B', 'C'].map((letter) => (
                     <Card key={letter}>
                       <CardHeader className="pb-3">
                         <CardTitle className="text-base">Vendor {letter} Quote</CardTitle>
